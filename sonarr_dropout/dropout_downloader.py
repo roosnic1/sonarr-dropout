@@ -132,7 +132,12 @@ async def estimate_filesize(
 
     try:
         return await asyncio.to_thread(_run)
-    # OSError: an unreadable/missing cookies file shouldn't break search
-    except (yt_dlp.utils.DownloadError, OSError) as e:
+    # The size is only cosmetic, so no failure here may break the search.
+    # Besides DownloadError and OSError (unreadable/missing cookies file),
+    # yt-dlp's extractors can raise plain exceptions: the dropout.tv
+    # extractor's netrc login runs a regex over the result of a
+    # `fatal=False` request, which is False when that request fails, and
+    # raises TypeError ("expected string or bytes-like object, got 'bool'").
+    except Exception as e:
         logger.warning("yt-dlp failed to estimate filesize for %s: %s", url, e)
         return None

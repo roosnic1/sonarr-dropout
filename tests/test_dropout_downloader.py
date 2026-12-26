@@ -34,3 +34,18 @@ class TestEstimateFilesize:
             str(tmp_path / "missing-cookies.txt"),
         )
         assert size is None
+
+    async def test_unexpected_extractor_error_returns_none(self, tmp_path, monkeypatch):
+        # yt-dlp's dropout.tv login regex-searches the False a failed
+        # `fatal=False` request returns, raising TypeError instead of a
+        # DownloadError
+        def extract_info(self, url, download=True):
+            raise TypeError("expected string or bytes-like object, got 'bool'")
+
+        monkeypatch.setattr(dropout_downloader.yt_dlp.YoutubeDL, "extract_info", extract_info)
+
+        size = await dropout_downloader.estimate_filesize(
+            "https://watch.dropout.tv/videos/x",
+            str(tmp_path / ".netrc"),
+        )
+        assert size is None
