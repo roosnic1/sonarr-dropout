@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.1.10] - 2026-12-26
 
 ### Fixed
 - Searches failing with `expected string or bytes-like object, got 'bool'` when yt-dlp's dropout.tv login request fails (for example when the cookies have expired and many retries log in at once). The extractor then raises a `TypeError` instead of a `DownloadError`, which the size estimate didn't catch. Any error in the size estimate is now logged as a warning and the release is returned without a size
